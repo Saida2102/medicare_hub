@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Directory | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Find a Doctor</h2>
+
+<p>
+    Browse our available doctors and choose the right specialist
+    for your healthcare needs.
+</p>
+
+<!-- Search -->
+
+<form method="get" class="doctor-search">
+
+
+<input
+    type="text"
+    name="q"
+    placeholder="Search by specialization..."
+    value="{{ search_query }}"
+>
+
+<button type="submit" class="btn">
+    Search
+</button>
+
+
+</form>
+
+<!-- Doctor List -->
+
+{% if doctors %}
+
+
+<div class="doctor-grid">
+
+    {% for doctor in doctors %}
+
+        <div class="card doctor-card">
+
+            <!-- Doctor Image -->
+
+            {% if doctor.image %}
+
+                <img
+                    src="{{ doctor.image.url }}"
+                    alt="{{ doctor.name }}"
+                    class="doctor-image"
+                >
+
+            {% else %}
+
+                <div class="doctor-image-placeholder">
+                    No Image
+                </div>
+
+            {% endif %}
+
+
+            <!-- Doctor Information -->
+
+            <div class="doctor-info">
+
+                <h3>{{ doctor.name }}</h3>
+
+                <p>
+                    <strong>Specialization:</strong>
+                    {{ doctor.specialization }}
+                </p>
+
+                <p>
+                    <strong>Qualification:</strong>
+                    {{ doctor.qualification }}
+                </p>
+
+                <p>
+                    <strong>Experience:</strong>
+                    {{ doctor.experience }} years
+                </p>
+
+                {% if doctor.description %}
+
+                    <p>
+                        <strong>About:</strong>
+                        {{ doctor.description }}
+                    </p>
+
+                {% endif %}
+
+
+                <!-- Availability -->
+
+                {% if doctor.available %}
+
+                    <p class="doctor-available">
+                        ● Available
+                    </p>
+
+                    <a
+                        href="{% url 'book_appointment' %}"
+                        class="btn mt-20"
+                    >
+                        Book Appointment
+                    </a>
+
+                {% else %}
+
+                    <p class="doctor-unavailable">
+                        ● Currently Unavailable
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+{% else %}
+
+
+<div class="empty-box">
+
+    {% if search_query %}
+
+        <p>
+            No doctors found for
+            "<strong>{{ search_query }}</strong>".
+        </p>
+
+        <a href="{% url 'doctor_list' %}" class="btn mt-20">
+            View All Doctors
+        </a>
+
+    {% else %}
+
+        <p>
+            No doctors are currently available.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+{% endif %}
+
+{% endblock %}

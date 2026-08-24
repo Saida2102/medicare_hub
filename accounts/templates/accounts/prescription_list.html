@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}My Prescriptions | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">My Prescriptions</h2>
+
+{% if prescriptions %}
+
+    {% for prescription in prescriptions %}
+
+        <div class="card">
+
+            <p>
+                <strong>Doctor Name:</strong>
+                {{ prescription.doctor_name }}
+            </p>
+
+            <p>
+                <strong>Notes:</strong>
+                {{ prescription.notes }}
+            </p>
+
+            <p>
+                <strong>Uploaded At:</strong>
+                {{ prescription.uploaded_at }}
+            </p>
+
+            <p>
+                <strong>File:</strong>
+
+                {% if prescription.prescription_file %}
+                    <a
+                        href="{{ prescription.prescription_file.url }}"
+                        target="_blank"
+                    >
+                        View Prescription
+                    </a>
+                {% else %}
+                    No file available
+                {% endif %}
+
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty-box">
+
+        <p>No prescriptions uploaded yet.</p>
+
+        <a href="{% url 'upload_prescription' %}" class="btn mt-20">
+            Upload Prescription
+        </a>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Symptom Checker | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+
+    <h2>Symptom Checker</h2>
+
+    <p>
+        Enter your symptoms to receive a basic health suggestion.
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Check Symptoms
+        </button>
+
+    </form>
+
+    {% if result %}
+
+        <div class="card">
+
+            <h3>Result</h3>
+
+            <p>
+                {{ result }}
+            </p>
+
+            <p class="small-text">
+                This tool provides general information only.
+                Please consult a qualified healthcare professional
+                for medical advice.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

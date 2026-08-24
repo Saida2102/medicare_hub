@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Medicine Reminders | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">My Medicine Reminders</h2>
+
+{% if reminders %}
+
+    {% for reminder in reminders %}
+
+        <div class="card">
+
+            <p>
+                <strong>Medicine:</strong>
+                {{ reminder.medicine_name }}
+            </p>
+
+            <p>
+                <strong>Dosage:</strong>
+                {{ reminder.dosage }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ reminder.reminder_date }}
+            </p>
+
+            <p>
+                <strong>Time:</strong>
+                {{ reminder.reminder_time }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ reminder.status }}
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty-box">
+
+        <p>No medicine reminders added yet.</p>
+
+        <a href="{% url 'add_reminder' %}" class="btn mt-20">
+            Add Reminder
+        </a>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}My Appointments | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">My Appointments</h2>
+
+{% if appointments %}
+
+    {% for appointment in appointments %}
+
+        <div class="card appointment-card">
+
+            <h3>Appointment Details</h3>
+
+            <p>
+                <strong>Doctor:</strong>
+                {{ appointment.doctor.name }}
+            </p>
+
+            <p>
+                <strong>Specialization:</strong>
+                {{ appointment.doctor.specialization }}
+            </p>
+
+            <p>
+                <strong>Qualification:</strong>
+                {{ appointment.doctor.qualification }}
+            </p>
+
+            <p>
+                <strong>Experience:</strong>
+                {{ appointment.doctor.experience }} years
+            </p>
+
+            <p>
+                <strong>Appointment Date:</strong>
+                {{ appointment.appointment_date }}
+            </p>
+
+            <p>
+                <strong>Appointment Time:</strong>
+                {{ appointment.appointment_time }}
+            </p>
+
+            <p>
+                <strong>Symptoms:</strong>
+                {{ appointment.symptoms }}
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty-box">
+
+        <p>No appointments booked yet.</p>
+
+        <a href="{% url 'doctor_list' %}" class="btn mt-20">
+            Find a Doctor
+        </a>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<h2>
+    Your Healthcare, Simplified
+</h2>
+
+<p>
+    MediCare Hub helps you manage appointments, prescriptions,
+    medicine reminders, doctors, and everyday healthcare needs
+    from one convenient platform.
+</p>
+
+{% if user.is_authenticated %}
+
+    <div>
+        <a href="{% url 'core:dashboard' %}" class="btn">
+            Go to Dashboard
+        </a>
+
+        <a href="{% url 'core:doctor_list' %}" class="btn">
+            Find a Doctor
+        </a>
+
+        <a href="{% url 'core:medicine_list' %}" class="btn">
+            Browse Medicines
+        </a>
+    </div>
+
+{% else %}
+
+    <div>
+        <a href="{% url 'register' %}" class="btn">
+            Get Started
+        </a>
+
+        <a href="{% url 'login' %}" class="btn">
+            Login
+        </a>
+    </div>
+
+{% endif %}
+
+{% endblock %}
+

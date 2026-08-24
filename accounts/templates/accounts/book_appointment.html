@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Appointment | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+
+    <h2>Book Appointment</h2>
+
+    <p>
+        Select a doctor and provide your preferred appointment details.
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Book Appointment
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

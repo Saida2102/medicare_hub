@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+
+    <h2>Create Your Account</h2>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Register
+        </button>
+
+    </form>
+
+    <p class="small-text">
+
+        Already have an account?
+
+        <a href="{% url 'login' %}">
+            Login here
+        </a>
+
+    </p>
+
+</div>
+
+{% endblock %}

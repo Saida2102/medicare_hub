@@ -1,0 +1,97 @@
+{% extends 'base.html' %} {% block title %}Book Appointment | MediCare Hub{%
+endblock %} {% block content %}
+
+<div class="card appointment-card">
+  <h2>Book Appointment</h2>
+
+  <div class="doctor-details">
+    {% if doctor.image %}
+
+    <img
+      src="{{ doctor.image.url }}"
+      alt="Dr. {{ doctor.name }}"
+      class="doctor-image"
+    />
+
+    {% endif %}
+
+    <h3>Dr. {{ doctor.name }}</h3>
+
+    <p>
+      <strong>Specialization:</strong>
+      {{ doctor.specialization }}
+    </p>
+
+    <p>
+      <strong>Qualification:</strong>
+      {{ doctor.qualification }}
+    </p>
+
+    <p>
+      <strong>Experience:</strong>
+      {{ doctor.experience }} years
+    </p>
+
+    {% if doctor.description %}
+
+    <p>
+      <strong>About:</strong>
+      {{ doctor.description }}
+    </p>
+
+    {% endif %} {% if doctor.available %}
+
+    <p class="doctor-available">Available for Appointment</p>
+
+    {% else %}
+
+    <p class="doctor-unavailable">Currently Unavailable</p>
+
+    {% endif %}
+  </div>
+
+  <hr />
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="appointment_date"> Appointment Date </label>
+
+      <input
+        type="date"
+        id="appointment_date"
+        name="appointment_date"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="appointment_time"> Appointment Time </label>
+
+      <input
+        type="time"
+        id="appointment_time"
+        name="appointment_time"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="reason"> Reason for Appointment </label>
+
+      <textarea
+        id="reason"
+        name="reason"
+        rows="4"
+        placeholder="Enter the reason for your appointment"
+      ></textarea>
+    </div>
+
+    <button type="submit" class="btn">Confirm Appointment</button>
+
+    <a href="{% url 'core:doctor_list' %}" class="btn"> Back to Doctors </a>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">Patient Profile</h2>
+
+{% if profile %}
+
+    <div class="card detail-box">
+
+        <p>
+            <strong>Full Name:</strong>
+            {{ profile.full_name }}
+        </p>
+
+        <p>
+            <strong>Age:</strong>
+            {{ profile.age }}
+        </p>
+
+        <p>
+            <strong>Gender:</strong>
+            {{ profile.gender }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ profile.phone }}
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            {{ profile.address }}
+        </p>
+
+        <p>
+            <strong>Medical History:</strong>
+            {{ profile.medical_history }}
+        </p>
+
+        <a href="{% url 'update_profile' %}" class="btn mt-20">
+            Edit Profile
+        </a>
+
+    </div>
+
+{% else %}
+
+    <div class="empty-box">
+
+        <p>No profile found.</p>
+
+        <a href="{% url 'create_profile' %}" class="btn mt-20">
+            Create Profile
+        </a>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

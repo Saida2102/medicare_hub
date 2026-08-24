@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Medicine | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+
+    <h2>Order Medicine</h2>
+
+    <div class="card">
+
+        <h3>{{ medicine.name }}</h3>
+
+        <p>
+            <strong>Category:</strong>
+            {{ medicine.category }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ medicine.description }}
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            ₹{{ medicine.price }}
+        </p>
+
+        <p>
+            <strong>Available Stock:</strong>
+            {{ medicine.stock }}
+        </p>
+
+    </div>
+
+    {% if error %}
+
+        <p class="error-text">
+            {{ error }}
+        </p>
+
+    {% endif %}
+
+    {% if medicine.stock > 0 %}
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <p>
+                <label for="quantity">
+                    Quantity
+                </label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    min="1"
+                    max="{{ medicine.stock }}"
+                    value="1"
+                    required
+                >
+            </p>
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                Place Order
+            </button>
+
+            <a
+                href="{% url 'core:medicine_list' %}"
+                class="btn"
+            >
+                Back to Medicines
+            </a>
+
+        </form>
+
+    {% else %}
+
+        <div class="empty-box">
+
+            <p>
+                This medicine is currently out of stock.
+            </p>
+
+            <a
+                href="{% url 'core:medicine_list' %}"
+                class="btn mt-20"
+            >
+                Back to Medicines
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

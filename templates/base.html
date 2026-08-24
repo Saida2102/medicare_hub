@@ -1,0 +1,183 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>{% block title %}MediCare Hub{% endblock %}</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<header class="site-header">
+
+<div class="container nav-flex">
+
+
+<!-- Logo -->
+<a href="{% url 'core:home' %}" class="logo">
+    MediCare Hub
+</a>
+
+<!-- Main Navigation -->
+<nav class="main-nav" aria-label="Main navigation">
+
+    <!-- Home -->
+    <a href="{% url 'core:home' %}">
+        Home
+    </a>
+
+    {% if user.is_authenticated %}
+
+        <!-- Dashboard -->
+        <a href="{% url 'core:dashboard' %}">
+            Dashboard
+        </a>
+
+        <!-- Doctors -->
+        <a href="{% url 'core:doctor_list' %}">
+            Doctors
+        </a>
+
+        <!-- Medicines -->
+        <a href="{% url 'core:medicine_list' %}">
+            Medicines
+        </a>
+
+        <!-- My Orders -->
+        <a href="{% url 'core:my_orders' %}">
+            My Orders
+        </a>
+
+        <!-- =========================================
+             APPOINTMENTS
+        ========================================== -->
+
+        <div class="nav-dropdown">
+
+            <button
+                type="button"
+                class="dropdown-btn"
+                aria-haspopup="true"
+                aria-expanded="false"
+            >
+                Appointments
+                <span class="dropdown-arrow">▼</span>
+            </button>
+
+            <div class="dropdown-menu">
+
+                <!-- Doctor selection is handled from doctor_list -->
+                <a href="{% url 'core:doctor_list' %}">
+                    Book Appointment
+                </a>
+
+                <a href="{% url 'appointment_list' %}">
+                    My Appointments
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- =========================================
+             HEALTH TOOLS
+        ========================================== -->
+
+        <div class="nav-dropdown">
+
+            <button
+                type="button"
+                class="dropdown-btn"
+                aria-haspopup="true"
+                aria-expanded="false"
+            >
+                Health Tools
+                <span class="dropdown-arrow">▼</span>
+            </button>
+
+            <div class="dropdown-menu">
+
+                <a href="{% url 'symptom_checker' %}">
+                    Symptom Checker
+                </a>
+
+                <a href="{% url 'upload_prescription' %}">
+                    Upload Prescription
+                </a>
+
+                <a href="{% url 'prescription_list' %}">
+                    My Prescriptions
+                </a>
+
+                <a href="{% url 'add_reminder' %}">
+                    Medicine Reminders
+                </a>
+
+                <a href="{% url 'contact' %}">
+                    Help &amp; Support
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Profile -->
+        <a href="{% url 'profile' %}">
+            Profile
+        </a>
+
+        <!-- Logout -->
+        <a href="{% url 'logout' %}" class="logout-link">
+            Logout
+        </a>
+
+    {% else %}
+
+        <!-- Contact -->
+        <a href="{% url 'contact' %}">
+            Contact
+        </a>
+
+        <!-- Register -->
+        <a href="{% url 'register' %}">
+            Register
+        </a>
+
+        <!-- Login -->
+        <a href="{% url 'login' %}" class="login-link">
+            Login
+        </a>
+
+    {% endif %}
+
+</nav>
+
+
+</div>
+
+</header>
+
+<!-- =========================================
+     PAGE CONTENT
+========================================== -->
+
+<main>
+
+{% block content %}
+{% endblock %}
+
+</main>
+
+</body>
+</html>

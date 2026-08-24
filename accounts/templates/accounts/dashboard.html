@@ -1,0 +1,302 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-box">
+
+
+<h2>Welcome, {{ request.user.username }}</h2>
+
+<p>
+    Manage your healthcare records and daily activities
+    from one dashboard.
+</p>
+
+
+</div>
+
+<!-- Dashboard Statistics -->
+
+<div class="dashboard-stats">
+
+
+<!-- Profile -->
+<a href="{% url 'profile' %}" class="stat-card stat-card-link">
+
+    <div class="stat-card-inner">
+
+        <h3>{{ profile_count }}</h3>
+
+        <p>Profile</p>
+
+        <span class="stat-card-action">
+            View Profile
+        </span>
+
+    </div>
+
+</a>
+
+
+<!-- Appointments -->
+<a href="{% url 'appointment_list' %}" class="stat-card stat-card-link">
+
+    <div class="stat-card-inner">
+
+        <h3>{{ appointment_count }}</h3>
+
+        <p>Appointments</p>
+
+        <span class="stat-card-action">
+            View Appointments
+        </span>
+
+    </div>
+
+</a>
+
+
+<!-- Prescriptions -->
+<a href="{% url 'prescription_list' %}" class="stat-card stat-card-link">
+
+    <div class="stat-card-inner">
+
+        <h3>{{ prescription_count }}</h3>
+
+        <p>Prescriptions</p>
+
+        <span class="stat-card-action">
+            View Prescriptions
+        </span>
+
+    </div>
+
+</a>
+
+
+<!-- Medicine Reminders -->
+<a href="{% url 'reminder_list' %}" class="stat-card stat-card-link">
+
+    <div class="stat-card-inner">
+
+        <h3>{{ reminder_count }}</h3>
+
+        <p>Medicine Reminders</p>
+
+        <span class="stat-card-action">
+            View Reminders
+        </span>
+
+    </div>
+
+</a>
+
+
+<!-- Symptom Checks -->
+<a href="{% url 'symptom_checker' %}" class="stat-card stat-card-link">
+
+    <div class="stat-card-inner">
+
+        <h3>{{ symptom_count }}</h3>
+
+        <p>Symptom Checks</p>
+
+        <span class="stat-card-action">
+            Check Symptoms
+        </span>
+
+    </div>
+
+</a>
+
+
+<!-- Doctors -->
+<a href="{% url 'doctor_list' %}" class="stat-card stat-card-link">
+
+    <div class="stat-card-inner">
+
+        <h3>{{ doctor_count }}</h3>
+
+        <p>Doctors</p>
+
+        <span class="stat-card-action">
+            Find a Doctor
+        </span>
+
+    </div>
+
+</a>
+
+
+</div>
+
+<!-- Recent Appointments -->
+
+<h2 class="page-title">Recent Appointments</h2>
+
+{% if recent_appointments %}
+
+
+{% for appointment in recent_appointments %}
+
+    <div class="card appointment-card">
+
+        <h3>Appointment</h3>
+
+        <p>
+            <strong>Doctor:</strong>
+            {{ appointment.doctor.name }}
+        </p>
+
+        <p>
+            <strong>Specialization:</strong>
+            {{ appointment.doctor.specialization }}
+        </p>
+
+        <p>
+            <strong>Qualification:</strong>
+            {{ appointment.doctor.qualification }}
+        </p>
+
+        <p>
+            <strong>Experience:</strong>
+            {{ appointment.doctor.experience }} years
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            {{ appointment.appointment_date }}
+        </p>
+
+        <p>
+            <strong>Time:</strong>
+            {{ appointment.appointment_time }}
+        </p>
+
+    </div>
+
+{% endfor %}
+
+
+{% else %}
+
+
+<div class="empty-box">
+
+    <p>No recent appointments.</p>
+
+    <a href="{% url 'doctor_list' %}" class="btn mt-20">
+        Find a Doctor
+    </a>
+
+</div>
+
+
+{% endif %}
+
+<!-- Recent Medicine Reminders -->
+
+<h2 class="page-title">Recent Medicine Reminders</h2>
+
+{% if recent_reminders %}
+
+
+{% for reminder in recent_reminders %}
+
+    <div class="card">
+
+        <p>
+            <strong>Medicine:</strong>
+            {{ reminder.medicine_name }}
+        </p>
+
+        <p>
+            <strong>Dosage:</strong>
+            {{ reminder.dosage }}
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            {{ reminder.reminder_date }}
+        </p>
+
+        <p>
+            <strong>Time:</strong>
+            {{ reminder.reminder_time }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ reminder.status }}
+        </p>
+
+    </div>
+
+{% endfor %}
+
+
+{% else %}
+
+
+<div class="empty-box">
+
+    <p>No recent medicine reminders.</p>
+
+    <a href="{% url 'add_reminder' %}" class="btn mt-20">
+        Add Reminder
+    </a>
+
+</div>
+
+
+{% endif %}
+
+<!-- Recent Symptom Checks -->
+
+<h2 class="page-title">Recent Symptom Checks</h2>
+
+{% if recent_checks %}
+
+{% for check in recent_checks %}
+
+    <div class="card">
+
+        <p>
+            <strong>Symptoms:</strong>
+            {{ check.symptoms }}
+        </p>
+
+        <p>
+            <strong>Result:</strong>
+            {{ check.result }}
+        </p>
+
+        <p>
+            <strong>Checked At:</strong>
+            {{ check.checked_at }}
+        </p>
+
+    </div>
+
+{% endfor %}
+
+
+{% else %}
+
+
+<div class="empty-box">
+
+    <p>No symptom checks yet.</p>
+
+    <a href="{% url 'symptom_checker' %}" class="btn mt-20">
+        Check Symptoms
+    </a>
+
+</div>
+
+
+{% endif %}
+
+{% endblock %}

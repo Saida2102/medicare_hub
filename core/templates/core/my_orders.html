@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders | MediCare Hub{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+
+    <h2>My Medicine Orders</h2>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+            <div class="card">
+
+                <h3>{{ order.medicine.name }}</h3>
+
+                <p>
+                    <strong>Category:</strong>
+                    {{ order.medicine.category }}
+                </p>
+
+                <p>
+                    <strong>Quantity:</strong>
+                    {{ order.quantity }}
+                </p>
+
+                <p>
+                    <strong>Price per unit:</strong>
+                    ₹{{ order.medicine.price }}
+                </p>
+
+                <p>
+                    <strong>Total Price:</strong>
+                    ₹{{ order.medicine.price|floatformat:2 }}
+                    × {{ order.quantity }}
+                </p>
+
+                <p>
+                    <strong>Order Date:</strong>
+                    {{ order.order_date|date:"d M Y, h:i A" }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ order.status }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-box">
+
+            <p>
+                You have not ordered any medicines yet.
+            </p>
+
+            <a
+                href="{% url 'core:medicine_list' %}"
+                class="btn mt-20"
+            >
+                Browse Medicines
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}Find a Doctor | MediCare Hub{% endblock %}
+
+{% block content %}
+
+{% if doctors %}
+
+<div class="doctor-grid">
+
+    {% for doctor in doctors %}
+
+        <div class="card doctor-card">
+
+            {% if doctor.image %}
+
+                <img
+                    src="{{ doctor.image.url }}"
+                    alt="Dr. {{ doctor.name }}"
+                    class="doctor-image"
+                >
+
+            {% endif %}
+
+            <h3>
+                Dr. {{ doctor.name }}
+            </h3>
+
+            <p>
+                <strong>Specialization:</strong>
+                {{ doctor.specialization }}
+            </p>
+
+            <p>
+                <strong>Qualification:</strong>
+                {{ doctor.qualification }}
+            </p>
+
+            <p>
+                <strong>Experience:</strong>
+                {{ doctor.experience }} years
+            </p>
+
+            {% if doctor.description %}
+
+                <p>
+                    <strong>About:</strong>
+                    {{ doctor.description }}
+                </p>
+
+            {% endif %}
+
+            {% if doctor.available %}
+
+                <p class="doctor-available">
+                    Available
+                </p>
+
+                <a
+                    href="{% url 'core:book_appointment' doctor.id %}"
+                    class="btn mt-20"
+                >
+                    Book Appointment
+                </a>
+
+            {% else %}
+
+                <p class="doctor-unavailable">
+                    Currently Unavailable
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-box">
+
+    <p>
+        No doctors are currently available.
+    </p>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
+

@@ -1,0 +1,70 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}Medicines | MediCare Hub{% endblock %}
+
+{% block content %}
+
+{% if medicines %}
+
+    {% for medicine in medicines %}
+
+        <div class="card medicine-card">
+
+            <h3>{{ medicine.name }}</h3>
+
+            <p>
+                <strong>Category:</strong>
+                {{ medicine.category }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ medicine.description }}
+            </p>
+
+            <p>
+                <strong>Price:</strong>
+                ₹{{ medicine.price }}
+            </p>
+
+            <p>
+                <strong>Available Stock:</strong>
+                {{ medicine.stock }}
+            </p>
+
+            {% if medicine.stock > 0 %}
+
+                <a
+                    href="{% url 'core:order_medicine' medicine.id %}"
+                    class="btn mt-20"
+                >
+                    Order Medicine
+                </a>
+
+            {% else %}
+
+                <p class="error-text">
+                    This medicine is currently out of stock.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty-box">
+
+        <p>
+            No medicines are currently available.
+        </p>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}
+
